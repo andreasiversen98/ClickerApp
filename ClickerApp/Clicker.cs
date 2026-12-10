@@ -5,6 +5,7 @@ public class Clicker
     public int Number { get; private set; }
     public ConsoleKey Key { get; }
     public int Max { get; }     
+    public bool IsFull => Number >= Max; 
 
     public Clicker(ConsoleKey key, int max)
     {
@@ -24,5 +25,14 @@ public class Clicker
     {
         Number = 0;
     }
+    
+    public string GetDisplayText()
+    {
+        return IsFull
+            ? $"{Key}: {Number} av {Max} (full)"
+            : $"{Key}: {Number} av {Max}";
+    }
 }
+
+    
 

@@ -4,15 +4,39 @@ class Program
 {
     static void Main(string[] args)
     {
-        var clicker = new Clicker(ConsoleKey.T, 2);
-        Console.WriteLine(clicker.HandleKey(ConsoleKey.T)); // True
-        Console.WriteLine(clicker.HandleKey(ConsoleKey.Y)); // False – feil tast
-        Console.WriteLine(clicker.HandleKey(ConsoleKey.T)); // True
-        Console.WriteLine(clicker.HandleKey(ConsoleKey.T)); // False – maksimum er nådd
-        Console.WriteLine(clicker.Number);                  // 2
-        clicker.Reset();
-        Console.WriteLine(clicker.Number);                  // 0
-        Console.WriteLine(clicker.Max);                     // 2
-        Console.WriteLine(clicker.HandleKey(ConsoleKey.T)); // True – kan telle igjen
+        Clicker[] clickers =
+        {
+            new Clicker(ConsoleKey.T, 5),
+            new Clicker(ConsoleKey.Y, 10)
+        };
+        
+       while (true)
+       {
+            Console.Clear();
+            foreach (Clicker clicker in clickers)
+            {
+                Console.WriteLine(clicker.GetDisplayText());
+            }
+            
+            ConsoleKey pressed = Console.ReadKey(true).Key;
+            foreach (Clicker clicker in clickers)
+            {
+                clicker.HandleKey(pressed);
+            }
+            
+            if (pressed == ConsoleKey.Backspace)
+            {
+                foreach (Clicker clicker in clickers)
+                {
+                    clicker.Reset();
+                }
+            }
+            
+            if (pressed == ConsoleKey.Escape)
+            {
+                break;
+            }
+       }
+        
     }
 }
