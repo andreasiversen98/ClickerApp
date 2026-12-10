@@ -1,0 +1,14 @@
+[
+  {
+    "Number": 3,
+    "Key": 84,
+    "Max": 5,
+    "IsFull": false
+  },
+  {
+    "Number": 3,
+    "Key": 89,
+    "Max": 10,
+    "IsFull": false
+  }
+]

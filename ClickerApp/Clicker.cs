@@ -7,10 +7,11 @@ public class Clicker
     public int Max { get; }     
     public bool IsFull => Number >= Max; 
 
-    public Clicker(ConsoleKey key, int max)
+    public Clicker(ConsoleKey key, int max, int number = 0)
     {
         Key = key;
         Max = max;
+        Number = Math.Clamp(number, 0, max);   // regel 2: aldri under 0 eller over Max
     }
 
     public bool HandleKey(ConsoleKey pressed)
