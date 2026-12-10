@@ -14,8 +14,7 @@ public class Clicker
 
     public bool HandleKey(ConsoleKey pressed)
     {
-        if (pressed != Key) return false;
-        if (Number >= Max) return false;
+        if (pressed != Key || Number >= Max) return false;
         
         Number++;
         return true;
