@@ -20,9 +20,17 @@ app.MapGet("/clickers", () =>
 app.MapGet("/clickers/{key}", (ConsoleKey key) =>
 {
     Clicker? clicker = clickers.Find(c => c.Key == key);
+    return clicker == null ? Results.NotFound() : Results.Ok(new ClickerDto(clicker));
+});
+
+app.MapPost("/clickers/{key}/klikk", (ConsoleKey key) =>
+{
+    Clicker? clicker = clickers.Find(c => c.Key == key);
     if (clicker == null) return Results.NotFound();
 
-    return Results.Ok(new ClickerDto(clicker));
+    if (!clicker.HandleKey(key)) return Results.Conflict($"{key} er full.");
+
+    return Results.NoContent();
 });
 
 app.Run();

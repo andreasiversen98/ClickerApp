@@ -1,0 +1,34 @@
+@host = http://localhost:5177
+
+### Hent alle Clickerne: 200
+GET {{host}}/clickers
+
+### Hent T: 200
+GET {{host}}/clickers/T
+
+### Q finnes ikke: 404
+GET {{host}}/clickers/Q
+
+### Tell opp T (1 av 5): 204
+POST {{host}}/clickers/T/klikk
+
+### Tell opp T (2 av 5): 204
+POST {{host}}/clickers/T/klikk
+
+### Tell opp T (3 av 5): 204
+POST {{host}}/clickers/T/klikk
+
+### Tell opp T (4 av 5): 204
+POST {{host}}/clickers/T/klikk
+
+### Tell opp T (5 av 5): 204
+POST {{host}}/clickers/T/klikk
+
+### T er full: 409
+POST {{host}}/clickers/T/klikk
+
+### Hent T etter at den er full: 200 med "number": 5
+GET {{host}}/clickers/T
+
+### Tell opp Q, som ikke finnes: 404
+POST {{host}}/clickers/Q/klikk
