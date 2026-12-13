@@ -11,7 +11,7 @@ public class Clicker
     {
         Key = key;
         Max = max;
-        Number = Math.Clamp(number, 0, max);   // regel 2: aldri under 0 eller over Max
+        Number = Math.Clamp(number, 0, max);   
     }
 
     public bool HandleKey(ConsoleKey pressed)
