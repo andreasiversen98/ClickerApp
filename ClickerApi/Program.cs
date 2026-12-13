@@ -33,4 +33,28 @@ app.MapPost("/clickers/{key}/klikk", (ConsoleKey key) =>
     return Results.NoContent();
 });
 
+app.MapPost("/clickers/{key}/nullstill", (ConsoleKey key) =>
+{
+    Clicker? clicker = clickers.Find(c => c.Key == key);
+    if (clicker == null) return Results.NotFound();
+
+    clicker.Reset();
+    return Results.NoContent();
+});
+
+app.MapPost("/clickers/{key}", (ConsoleKey key, CreateClickerRequest request) =>
+{
+    if (key < ConsoleKey.A || key > ConsoleKey.Z)
+        return Results.BadRequest("Tasten må være en bokstav fra A til Z.");
+
+    if (request.Max < 1 || request.Max > 1000)
+        return Results.BadRequest("Maksimum må være fra 1 til 1000.");
+
+    if (clickers.Exists(c => c.Key == key))
+        return Results.Conflict($"Tasten {key} er allerede i bruk.");
+
+    clickers.Add(new Clicker(key, request.Max));
+    return Results.NoContent();
+});
+
 app.Run();

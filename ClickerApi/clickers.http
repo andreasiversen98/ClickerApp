@@ -32,3 +32,67 @@ GET {{host}}/clickers/T
 
 ### Tell opp Q, som ikke finnes: 404
 POST {{host}}/clickers/Q/klikk
+
+### Nullstill T: 204
+POST {{host}}/clickers/T/nullstill
+
+### Nullstill Q, som ikke finnes: 404
+POST {{host}}/clickers/Q/nullstill
+
+### Lag U med maksimum 3: 204
+POST {{host}}/clickers/U
+Content-Type: application/json
+
+{
+  "max": 3
+}
+
+### U finnes allerede: 409
+POST {{host}}/clickers/U
+Content-Type: application/json
+
+{
+  "max": 3
+}
+
+### Escape er ikke en bokstav: 400
+POST {{host}}/clickers/Escape
+Content-Type: application/json
+
+{
+  "max": 3
+}
+
+### Maksimum 0 er for lite: 400
+POST {{host}}/clickers/V
+Content-Type: application/json
+
+{
+  "max": 0
+}
+
+### Maksimum 1001 er for stort: 400
+POST {{host}}/clickers/V
+Content-Type: application/json
+
+{
+  "max": 1001
+}
+
+### Mangler maksimum: 400
+POST {{host}}/clickers/V
+Content-Type: application/json
+
+{
+}
+
+### Lag V med maksimum 1000: 204
+POST {{host}}/clickers/V
+Content-Type: application/json
+
+{
+  "max": 1000
+}
+
+### Hent alle: 200 med T, Y, U og V, alle med "number": 0
+GET {{host}}/clickers
