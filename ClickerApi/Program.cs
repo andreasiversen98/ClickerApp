@@ -1,13 +1,15 @@
+using System.Text.Json;
 using ClickerApp;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-List<Clicker> clickers = new List<Clicker>
-{
-    new Clicker(ConsoleKey.T, 5),
-    new Clicker(ConsoleKey.Y, 10),
-};
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+const string FileName = "clickers.json";
+
+List<Clicker> clickers = LoadClickers();
 
 app.MapGet("/clickers", () =>
 {
@@ -30,6 +32,7 @@ app.MapPost("/clickers/{key}/klikk", (ConsoleKey key) =>
 
     if (!clicker.HandleKey(key)) return Results.Conflict($"{key} er full.");
 
+    SaveClickers(clickers);
     return Results.NoContent();
 });
 
@@ -39,6 +42,7 @@ app.MapPost("/clickers/{key}/nullstill", (ConsoleKey key) =>
     if (clicker == null) return Results.NotFound();
 
     clicker.Reset();
+    SaveClickers(clickers);
     return Results.NoContent();
 });
 
@@ -54,7 +58,30 @@ app.MapPost("/clickers/{key}", (ConsoleKey key, CreateClickerRequest request) =>
         return Results.Conflict($"Tasten {key} er allerede i bruk.");
 
     clickers.Add(new Clicker(key, request.Max));
+    SaveClickers(clickers);
     return Results.NoContent();
 });
 
 app.Run();
+
+static List<Clicker> LoadClickers()
+{
+    if (!File.Exists(FileName))
+    {
+        return new List<Clicker>
+        {
+            new Clicker(ConsoleKey.T, 5),
+            new Clicker(ConsoleKey.Y, 10),
+        };
+    }
+
+    string json = File.ReadAllText(FileName);
+    return JsonSerializer.Deserialize<List<Clicker>>(json)!;
+}
+
+static void SaveClickers(List<Clicker> clickers)
+{
+    var options = new JsonSerializerOptions { WriteIndented = true };
+    string json = JsonSerializer.Serialize(clickers, options);
+    File.WriteAllText(FileName, json);
+}

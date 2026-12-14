@@ -1,0 +1,44 @@
+async function callApi(path, options = {}) {
+   const response = await fetch(path, { cache: "no-store", ...options });
+   if (!response.ok) throw new Error(await getErrorMessage(response, options.method ?? "GET", path));
+   if (response.status === 204) return null;
+   return await response.json();
+}
+
+async function getErrorMessage(response, method, path) {
+   const text = await response.text();
+   try {
+      const message = JSON.parse(text);
+      if (typeof message === "string") return message;
+   } catch {}
+   return response.status === 404 ? "Fant ingen Clicker med den tasten." : `${method} ${path} ga HTTP ${response.status}`;
+}
+
+function apiGet(path) {
+   return callApi(path);
+}
+
+function apiPost(path, data) {
+   const options = { method: "POST" };
+   if (data !== undefined) {
+      options.headers = { "Content-Type": "application/json" };
+      options.body = JSON.stringify(data);
+   }
+   return callApi(path, options);
+}
+
+function getClickers() {
+   return apiGet("/clickers");
+}
+
+function postClick(key) {
+   return apiPost(`/clickers/${key}/klikk`);
+}
+
+function postReset(key) {
+   return apiPost(`/clickers/${key}/nullstill`);
+}
+
+function postClicker(key, max) {
+   return apiPost(`/clickers/${key}`, { max: max });
+}
