@@ -46,6 +46,16 @@ app.MapPost("/clickers/{key}/nullstill", (ConsoleKey key) =>
     return Results.NoContent();
 });
 
+app.MapDelete("/clickers/{key}", (ConsoleKey key) =>
+{
+    Clicker? clicker = clickers.Find(c => c.Key == key);
+    if (clicker == null) return Results.NotFound($"Fant ingen Clicker med tasten {key}.");
+
+    clickers.Remove(clicker);
+    SaveClickers(clickers);
+    return Results.NoContent();
+});
+
 app.MapPost("/clickers/{keyText}", (string keyText, CreateClickerRequest request) =>
 {
     if (!Enum.TryParse(keyText, out ConsoleKey key) || key < ConsoleKey.A || key > ConsoleKey.Z)

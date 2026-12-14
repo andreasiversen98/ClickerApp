@@ -39,6 +39,10 @@ function apiPost(path, data) {
    return callApi(path, options);
 }
 
+function apiDelete(path) {
+   return callApi(path, { method: "DELETE" });
+}
+
 function getClickers() {
    return apiGet("/clickers");
 }
@@ -53,4 +57,8 @@ function postReset(key) {
 
 function postClicker(key, max) {
    return apiPost(`/clickers/${key}`, { max: max });
+}
+
+function deleteClicker(key) {
+   return apiDelete(`/clickers/${key}`);
 }

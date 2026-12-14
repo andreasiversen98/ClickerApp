@@ -22,6 +22,7 @@ function createClickers() {
             <span class="clicker-text">${clicker.key}: ${clicker.number} av ${clicker.max}${isFull(clicker) ? " (full)" : ""}</span>
             <button class="clicker-button" onclick="clickClicker('${clicker.key}')">Tell opp</button>
             <button class="clicker-button secondary" onclick="resetClicker('${clicker.key}')">Nullstill</button>
+            <button class="clicker-button secondary" onclick="removeClicker('${clicker.key}')">Slett</button>
          </div>
       `;
    }

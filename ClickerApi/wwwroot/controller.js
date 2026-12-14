@@ -35,6 +35,16 @@ async function resetClicker(key) {
    await refreshClickers();
 }
 
+async function removeClicker(key) {
+   try {
+      await deleteClicker(key);
+      model.message = "";
+   } catch (error) {
+      model.message = error.message;
+   }
+   await refreshClickers();
+}
+
 async function createClicker(event) {
    event.preventDefault();
    const key = document.getElementById("key").value.trim().toUpperCase();

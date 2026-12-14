@@ -94,5 +94,11 @@ Content-Type: application/json
   "max": 1000
 }
 
-### Hent alle: 200 med T, Y, U og V, alle med "number": 0
+### Slett U: 204
+DELETE {{host}}/clickers/U
+
+### U er allerede slettet: 404
+DELETE {{host}}/clickers/U
+
+### Hent alle: 200 med T, Y og V, alle med "number": 0
 GET {{host}}/clickers
