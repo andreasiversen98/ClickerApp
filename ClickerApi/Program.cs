@@ -22,13 +22,13 @@ app.MapGet("/clickers", () =>
 app.MapGet("/clickers/{key}", (ConsoleKey key) =>
 {
     Clicker? clicker = clickers.Find(c => c.Key == key);
-    return clicker == null ? Results.NotFound() : Results.Ok(new ClickerDto(clicker));
+    return clicker == null ? Results.NotFound($"Fant ingen Clicker med tasten {key}.") : Results.Ok(new ClickerDto(clicker));
 });
 
 app.MapPost("/clickers/{key}/klikk", (ConsoleKey key) =>
 {
     Clicker? clicker = clickers.Find(c => c.Key == key);
-    if (clicker == null) return Results.NotFound();
+    if (clicker == null) return Results.NotFound($"Fant ingen Clicker med tasten {key}.");
 
     if (!clicker.HandleKey(key)) return Results.Conflict($"{key} er full.");
 
@@ -39,16 +39,16 @@ app.MapPost("/clickers/{key}/klikk", (ConsoleKey key) =>
 app.MapPost("/clickers/{key}/nullstill", (ConsoleKey key) =>
 {
     Clicker? clicker = clickers.Find(c => c.Key == key);
-    if (clicker == null) return Results.NotFound();
+    if (clicker == null) return Results.NotFound($"Fant ingen Clicker med tasten {key}.");
 
     clicker.Reset();
     SaveClickers(clickers);
     return Results.NoContent();
 });
 
-app.MapPost("/clickers/{key}", (ConsoleKey key, CreateClickerRequest request) =>
+app.MapPost("/clickers/{keyText}", (string keyText, CreateClickerRequest request) =>
 {
-    if (key < ConsoleKey.A || key > ConsoleKey.Z)
+    if (!Enum.TryParse(keyText, out ConsoleKey key) || key < ConsoleKey.A || key > ConsoleKey.Z)
         return Results.BadRequest("Tasten må være en bokstav fra A til Z.");
 
     if (request.Max < 1 || request.Max > 1000)
