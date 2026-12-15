@@ -61,13 +61,18 @@ app.MapPost("/clickers/{keyText}", (string keyText, CreateClickerRequest request
     if (!Enum.TryParse(keyText, out ConsoleKey key) || key < ConsoleKey.A || key > ConsoleKey.Z)
         return Results.BadRequest("Tasten må være en bokstav fra A til Z.");
 
-    if (request.Max < 1 || request.Max > 1000)
-        return Results.BadRequest("Maksimum må være fra 1 til 1000.");
-
     if (clickers.Exists(c => c.Key == key))
         return Results.Conflict($"Tasten {key} er allerede i bruk.");
 
-    clickers.Add(new Clicker(key, request.Max));
+    try
+    {
+        clickers.Add(new Clicker(key, request.Max));
+    }
+    catch (ArgumentException exception)
+    {
+        return Results.BadRequest(exception.Message);
+    }
+
     SaveClickers(clickers);
     return Results.NoContent();
 });
