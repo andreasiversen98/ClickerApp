@@ -9,6 +9,9 @@ public class Clicker
 
     public Clicker(ConsoleKey key, int max, int number = 0)
     {
+        if (max < 1 || max > 1000)
+            throw new ArgumentException("Maksimum må være fra 1 til 1000.");
+
         Key = key;
         Max = max;
         Number = Math.Clamp(number, 0, max);   
