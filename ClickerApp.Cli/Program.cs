@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
+using ClickerApp.Domain;
 
-namespace ClickerApp;
+namespace ClickerApp.Cli;
 
 class Program
 {

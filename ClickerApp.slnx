@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="ClickerApi/ClickerApi.csproj" />
-  <Project Path="ClickerApp/Clicker.csproj" />
+  <Project Path="ClickerApp.Api/ClickerApp.Api.csproj" />
+  <Project Path="ClickerApp.Cli/ClickerApp.Cli.csproj" />
   <Project Path="ClickerApp.Domain/ClickerApp.Domain.csproj" />
 </Solution>
