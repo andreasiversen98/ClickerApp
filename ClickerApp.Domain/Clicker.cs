@@ -1,4 +1,4 @@
-﻿namespace ClickerApp;
+﻿namespace ClickerApp.Domain;
 
 public class Clicker
 {

@@ -1,4 +1,4 @@
-using ClickerApp;
+using ClickerApp.Domain;
 
 public class ClickerDto
 {

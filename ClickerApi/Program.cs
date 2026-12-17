@@ -1,5 +1,5 @@
 using System.Text.Json;
-using ClickerApp;
+using ClickerApp.Domain;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
