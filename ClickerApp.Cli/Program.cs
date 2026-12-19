@@ -9,25 +9,25 @@ class Program
 
     static void Main(string[] args)
     {
-        Clicker[] clickers = LoadClickers();
+        ClickerRegistry registry = LoadClickers();
 
         while (true)
         {
             Console.Clear();
-            foreach (Clicker clicker in clickers)
+            foreach (Clicker clicker in registry.GetClickers())
             {
                 Console.WriteLine(clicker.GetDisplayText());
             }
 
             ConsoleKey pressed = Console.ReadKey(true).Key;
-            foreach (Clicker clicker in clickers)
+            foreach (Clicker clicker in registry.GetClickers())
             {
                 clicker.HandleKey(pressed);
             }
 
             if (pressed == ConsoleKey.Backspace)
             {
-                foreach (Clicker clicker in clickers)
+                foreach (Clicker clicker in registry.GetClickers())
                 {
                     clicker.Reset();
                 }
@@ -39,28 +39,40 @@ class Program
             }
         }
 
-        SaveClickers(clickers);
+        SaveClickers(registry);
     }
 
-    static Clicker[] LoadClickers()
+    static ClickerRegistry LoadClickers()
     {
+        var registry = new ClickerRegistry();
+
         if (!File.Exists(FileName))
         {
-            return new Clicker[]
-            {
-                new Clicker(ConsoleKey.T, 5),
-                new Clicker(ConsoleKey.Y, 10)
-            };
+            registry.Add("T", 5);
+            registry.Add("Y", 10);
+            return registry;
         }
 
         string json = File.ReadAllText(FileName);
-        return JsonSerializer.Deserialize<Clicker[]>(json)!;
+        SavedClicker[] savedClickers = JsonSerializer.Deserialize<SavedClicker[]>(json)!;
+        foreach (SavedClicker saved in savedClickers)
+        {
+            registry.Add(saved.Key.ToString(), saved.Max, saved.Number);
+        }
+
+        return registry;
     }
 
-    static void SaveClickers(Clicker[] clickers)
+    static void SaveClickers(ClickerRegistry registry)
     {
+        var savedClickers = new List<SavedClicker>();
+        foreach (Clicker clicker in registry.GetClickers())
+        {
+            savedClickers.Add(new SavedClicker { Key = clicker.Key, Max = clicker.Max, Number = clicker.Number });
+        }
+
         var options = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(clickers, options);
+        string json = JsonSerializer.Serialize(savedClickers, options);
         File.WriteAllText(FileName, json);
     }
 }
